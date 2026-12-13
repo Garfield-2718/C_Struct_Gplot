@@ -49,3 +49,5 @@ binaries/*/struct_topology*
 
 # CLI source clone cache (populated by scripts/build-cli.mjs)
 .cli-src/
+
+*.db

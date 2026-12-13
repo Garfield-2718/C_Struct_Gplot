@@ -1,7 +1,7 @@
 import { app, ipcMain, dialog } from 'electron'
 import { join, basename, extname, dirname } from 'path'
 import { mkdirSync, copyFileSync, existsSync, writeFileSync } from 'fs'
-import { spawnCli } from './cli-service'
+import { spawnCli, resolveCliBinary } from './cli-service'
 import {
     findStructRecords,
     findStructRecordsByHash,
@@ -371,6 +371,13 @@ export function registerIpcHandlers(): void {
         const trimmed = typeof filePath === 'string' ? filePath.trim() : ''
         if (!trimmed) {
             return localizedFailure({ code: 'FILE_PATH_INVALID' }, { filePath })
+        }
+        // CLI 二进制缺失时提前给出明确错误，避免 execFile ENOENT 被误读为解析失败；
+        // 期望路径保留在 detail 中供诊断（开发态需先 npm run build:cli，打包态需随包携带 cli 资源）
+        const cliBinary = resolveCliBinary()
+        if (!existsSync(cliBinary)) {
+            console.error('[Main] process-project-file: 未找到 CLI 二进制:', cliBinary)
+            return localizedFailure({ code: 'CLI_MISSING', detail: cliBinary }, { filePath })
         }
         // db 输出目录：可执行文件所在目录下 struct_list_db/
         try {
