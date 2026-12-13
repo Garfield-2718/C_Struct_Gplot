@@ -165,6 +165,8 @@ const messages = {
         dbImportFailed: 'Could not import the database',
         projectProcessFailed: 'Could not process the project',
         cliFailed: 'The parser failed (exit code: {exitCode})',
+        cliMissing:
+            'Parser binary (struct_topology) not found. Run npm run build:cli first, or reinstall the full application',
         cliTimeout: 'The parser timed out after {timeout} ms and was terminated',
         nodeNotFound: 'Node not found',
         nodeLoadFailed: 'Could not load the node',

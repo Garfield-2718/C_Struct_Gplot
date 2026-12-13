@@ -17,6 +17,7 @@ export const ERROR_MESSAGE_KEYS = {
     DB_IMPORT_FAILED: 'errors.dbImportFailed',
     PROJECT_PROCESS_FAILED: 'errors.projectProcessFailed',
     CLI_FAILED: 'errors.cliFailed',
+    CLI_MISSING: 'errors.cliMissing',
     CLI_TIMEOUT: 'errors.cliTimeout',
     NODE_NOT_FOUND: 'errors.nodeNotFound',
     NODE_LOAD_FAILED: 'errors.nodeLoadFailed',

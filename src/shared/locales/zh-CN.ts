@@ -159,6 +159,7 @@ export const zhCN = {
         dbImportFailed: '导入数据库失败',
         projectProcessFailed: '处理项目失败',
         cliFailed: '解析进程执行失败（退出码：{exitCode}）',
+        cliMissing: '未找到解析程序（struct_topology），请先执行 npm run build:cli 构建，或重新安装完整应用',
         cliTimeout: '解析进程超时（{timeout} 毫秒），已终止',
         nodeNotFound: '未找到节点',
         nodeLoadFailed: '加载节点失败',

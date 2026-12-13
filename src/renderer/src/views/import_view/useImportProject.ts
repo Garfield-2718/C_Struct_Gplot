@@ -54,7 +54,10 @@ export function useImportProject() {
     /** 错误提示弹窗状态：校验/导入失败时展示具体原因 */
     const errorVisible = ref(false)
     const error = ref<ImportFailure | null>(null)
-    const errorTitle = computed(() => t('import.databaseFailed'))
+    /** 标题按错误来源区分：DB_* 为导入数据库失败，其余（CLI/项目处理）为处理项目失败 */
+    const errorTitle = computed(() =>
+        error.value?.code.startsWith('DB_') ? t('import.databaseFailed') : t('import.projectFailed')
+    )
     const errorMessage = computed(() =>
         error.value ? t(errorMessageKey(error.value.code), error.value.params ?? {}) : ''
     )
@@ -134,8 +137,16 @@ export function useImportProject() {
                 }
             })
         } else {
-            console.error('[ProjectSelect] 主进程处理失败:', result?.message)
+            console.error('[ProjectSelect] 主进程处理失败:', result)
             router.replace('/')
+            // 失败不能静默退回首页：弹出错误提示告知具体原因（如 CLI 缺失/解析失败）
+            const failureError = result?.status === 'failure' ? result.error : undefined
+            showError(
+                failureError ?? {
+                    code: 'PROJECT_PROCESS_FAILED',
+                    detail: result?.message
+                }
+            )
         }
     }
 
