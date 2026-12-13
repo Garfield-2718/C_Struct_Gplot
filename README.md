@@ -4,23 +4,23 @@ English | [简体中文](./README_ZH.md)
 
 **A visual topology tool for C data structure relationships, helping blog authors quickly generate struct relationship diagrams**
 
-<img src="./docs/img/no_click.png" alt="no_click" />
+<img src="./docs/img/en/no_click.png" alt="no_click" />
 
 **Highlight on click**
 
-<img src="./docs/img/click.png" alt="click" />
+<img src="./docs/img/en/click.png" alt="click" />
 
 **Freely add or remove struct relationship connections in editing mode**
 
-<img src="./img/editing pattern.png" alt="editing pattern" />
+<img src="./docs/img/en/editing_pattern.png" alt="editing_pattern" />
 
 **Customizable color settings**
 
-<img src="./img/color setting.png" alt="color setting" />
+<img src="./docs/img/en/color_setting.png" alt="color_setting" />
 
 **One-click project import, with export to SVG, PDF, JPG, PNG and more**
 
-<img src="./img/leading-out.png" alt="leading-out" />
+<img src="./docs/img/en/leading_out.png" alt="leading_out" />
 
 ## Build
 
